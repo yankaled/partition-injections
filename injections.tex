@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two injections for partitions with parts separated by parity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}[2]{P^{\mathrm{#1}}_{\mathrm{#2}}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\len}{\ell}
+\setlength{\emergencystretch}{1em}
+\AddToHookNext{shipout/foreground}{%
+  \put(0,-\dimexpr\paperheight-14pt\relax){\makebox[\paperwidth][c]{%
+    \normalfont\sffamily\scriptsize
+    This work was developed with assistance from OpenAI Codex (GPT-6.3 Astra). Corrections are welcome.\quad
+    \href{https://github.com/yankaled/partition-injections/tree/v1.0.0}{v1.0.0}}}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two injections for partitions with parts\\[3pt] separated by parity\par}
+\end{center}
+\begin{abstract}
+We give combinatorial proofs of the two comparisons left open by
+Fan and Xia for Andrews' partitions with parts separated by parity.
+Both hold weakly at every size and strictly from size five onward.
+The first injection matches squares to triangular numbers. The second
+uses sums of a square and a triangular number. A multiplicity property
+of the triangular number bijection supplies the required length.
+\end{abstract}
+
+\section{Two comparisons}
+A partition is a weakly decreasing list of positive integers. Its size
+$|\lambda|$ is their sum and its length $\len(\lambda)$ is their number.
+We allow the empty partition. In $\PP{zw}{xy}(n)$, all parts of type
+$xy$ are smaller than all parts of type $zw$. Here $\mathrm e,\mathrm o$
+mean even and odd, and $\mathrm u,\mathrm d$ mean unrestricted and
+distinct. Either class may be empty. We use the following four sets
+of partitions of $n$.
+\[
+\begin{array}{clll}
+\toprule
+ &\text{Notation}&\text{Smaller parts}&\text{Larger parts}\\
+\midrule
+ A_n&\PP{od}{eu}(n)&\text{unrestricted even}&\text{distinct odd}\\
+ B_n&\PP{ou}{ed}(n)&\text{distinct even}&\text{unrestricted odd}\\
+ C_n&\PP{ou}{eu}(n)&\text{unrestricted even}&\text{unrestricted odd}\\
+ D_n&\PP{ed}{ou}(n)&\text{unrestricted odd}&\text{distinct even}\\
+\bottomrule
+\end{array}
+\]
+Andrews introduced these families in~\cite{And}. Bringmann, Craig
+and Nazaroglu~\cite[\S5]{BCN} asked for a combinatorial explanation of
+the eventual ordering of the eight counts. Ballantine and
+Welch~\cite[\S5]{BW} singled out three comparisons. Fan and
+Xia~\cite[Theorem~1.2 and \S4]{FX} gave a combinatorial proof of the
+first for sufficiently large $n$. The other two are
+\cite[(1.2)--(1.3)]{FX}, also listed in \cite[(1.8) and Remark~10.6]{AKMS}.
+We follow the convention called (BW) in~\cite{AKMS}.
+
+\begin{theorem}\label{thm}
+For every integer $n\ge0$ there are explicit injections
+$A_n\hookrightarrow B_n$ and $C_n\hookrightarrow D_n$. Moreover,
+\begin{align*}
+ |A_n|=|B_n|&\quad\Longleftrightarrow\quad n\in\{0,1,4\},\\
+ |C_n|=|D_n|&\quad\Longleftrightarrow\quad n\in\{0,1,2,4\}.
+\end{align*}
+\end{theorem}
+
+The distinction between the two conventions matters here. Both
+constructions use partitions into odd parts alone. The injections
+below use no asymptotic estimates for partition counts.
+
+\section{A form of Gauss's triangular number identity}
+Write $T_l=l(l+1)/2$ for $l\ge0$. We give the bijection explicitly
+to specify the maps used in the proof.
+
+\begin{lemma}\label{gauss}
+Pairs $(l,\nu)$ with $l\ge0$ and $\nu$ an arbitrary partition
+correspond bijectively to odd-part partitions of size $T_l+2|\nu|$.
+The image contains at least twice as many ones as $\nu$.
+\end{lemma}
+\begin{proof}
+For each odd part of $\nu$, put two copies of that part into the
+output. This gives the assertion about ones. We will add a list of
+distinct odd parts. In the inverse map, pairing equal parts recovers
+the odd parts of $\nu$, with the unpaired copies giving that list.
+
+Halve the even parts of $\nu$ to form a partition $\rho$.
+Choose $c\in\mathbb Z$ by
+\[
+ c=-l/2\quad(l\text{ even}),\qquad c=(l+1)/2\quad(l\text{ odd}).
+\]
+Thus $T_l=2c^2-c$ and $l\mapsto c$ is bijective.
+In the upper left of the Ferrers diagram of $\rho$ take the largest
+rectangle of height $u$ and width $v$ with $u-v=c$. Start with
+$(u,v)=(\max(c,0),\max(-c,0))$, allowing an empty rectangle,
+and increase both coordinates together as long as the rectangle fits.
+The rows to the right form a partition $\alpha$ with at most $u$ parts.
+Transpose the rows below to get $\beta$ with at most $v$ parts, by
+maximality. Pad both lists with zeros. Add the distinct odd parts
+\[
+ 4(\alpha_i+u-i)+1\quad(1\le i\le u),\qquad
+ 4(\beta_i+v-i)+3\quad(1\le i\le v).
+\]
+Their sum is
+\[
+ 4(|\alpha|+|\beta|)+2u^2-u+2v^2+v=4|\rho|+T_l.
+\]
+Together with the paired copies, this gives total size $T_l+2|\nu|$.
+Conversely, the two classes of unpaired parts modulo four give $u,v$, hence $c,l$, and
+subtracting the indicated progressions recovers $\alpha,\beta$. The
+reassembled diagram has the stated maximal rectangle because its
+$(u+1)$st row has length at most $v$. This also handles zero width
+or height by padding with zero rows.
+
+Doubling the rows of $\rho$ restores the even parts of $\nu$.
+\end{proof}
+
+Write $G(l,\nu)$ for this odd-part partition. For example,
+$G(3,(2,1))$ has $c=2$, $\rho=(1)$ and $(u,v)=(2,0)$.
+The unpaired parts are $9,1$ and the pair is $1,1$, giving
+$(9,1,1,1)$.
+
+\section{\texorpdfstring{The injection from $A_n$ to $B_n$}{The injection from A to B}}
+Given an element of $A_n$ with $k$ odd parts, subtract
+$(2k-1,2k-3,\ldots,1)$ from the first $k$ parts, then halve all
+parts and drop zeros. The resulting partition $\mu$ satisfies
+\[
+ n=k^2+2|\mu|.
+\]
+Indeed adjacent distinct odd parts differ by at least two, and the
+smallest odd part exceeds every even part. Conversely, pad $\mu$
+to at least $k$ rows, double, and restore the staircase.
+This is a bijection to unrestricted pairs $(k,\mu)$ of the given weight.
+
+For $k\ne2$, choose $l$ by the following rule.
+\[
+\begin{array}{c|cccc}
+ k\bmod4&0&1&2&3\\\hline
+ l&k&k&k+1&k-1
+\end{array}
+\]
+This permutes the indices if extended to $k=2$. We have
+$T_l\equiv k^2\pmod2$ and $T_l\le k^2$ for $k\ne2$.
+For the only potentially larger choice $l=k+1$, use $k\ge6$.
+Append $(k^2-T_l)/2$ ones to $\mu$ to get $\nu$, and output
+$G(l,\nu)$. From the label $l$ we recover $k$ and the number
+of ones to remove.
+
+\paragraph{The exceptional square $4$.}
+When $k=2$ we have $T_3=6>4$. If $\mu$ has a one, remove one
+copy and use $G(3,\nu)$ on the result. Otherwise, if $\mu$ has a
+three, remove one copy and use $G(4,\nu)$. In the latter case
+$\nu$ has no ones, whereas the ordinary case $k=4$ appends three
+ones to obtain label $4$. Thus all outputs so far are disjoint and
+invertible.
+
+It remains to treat $\mu$ with no ones or threes. Write $r=\len(\mu)$.
+If $r\le1$, use the single even part $(n)$. At this fixed $n$ the
+value of $|\mu|$ determines $\mu$ uniquely when $r\le1$.
+For $r\ge2$, put a single even part $2$ below the odd parts
+$2\mu_i-1$, which are at least three and exclude five. Modify the
+odd parts as follows and sort.
+\begin{itemize}
+\item For even $r$, add $r+2$ to a largest odd part.
+\item For odd $r$, add $r-3$ to a largest original odd part and
+insert one additional part $5$.
+\end{itemize}
+In each case the total is $2+2|\mu|-r+(r+2)=n$. In the even case
+the modified largest part is at least seven, so the result contains
+no five. In the odd case remove one five before recovering $r$ from
+the remaining odd parts. This is unambiguous even when a second five
+has been created. In either case undo the increment on a largest
+remaining odd part, then recover $\mu$. These mixed outputs and the
+single even part cannot meet any output of $G$.
+
+\paragraph{Strictness.}
+For $n\ge5$ the partition $(n-2,2)$ lies in $B_n$ and is missed.
+For even $n$ it has two even parts, and for odd $n$ it has just one
+odd part. In the latter case the mixed outputs above have at least
+two odd parts. For $0\le n\le4$ the counts in order are
+$(1,1,1,1,3)$ for $A_n$ and $(1,1,2,2,3)$ for $B_n$.
+
+\section{Ordering squares plus triangular numbers}
+For $j,l\ge0$ put $b(j,l)=j^2+T_l$. For each parity, list all pairs
+of that weight parity in order of increasing $b$, breaking ties by
+increasing $j$. Assign to $k\ge0$ the $(\lfloor k/2\rfloor+1)$st pair
+in the list of its parity. The first assignments are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ k&0&1&2&3&4&5&6&7&8&9&10\\\hline
+ j&0&0&1&1&1&0&2&2&0&1&0\\
+ l&0&1&1&0&2&2&0&1&3&3&4\\
+ b&0&1&2&1&4&3&4&5&6&7&10
+\end{array}
+\]
+
+\begin{lemma}\label{slots}
+The assigned pair satisfies $b(j,l)\le k$. In fact $b(j,l)+j\le k$
+except when $k=2$ or $4$, in which cases $j=1$ and $l>0$.
+\end{lemma}
+\begin{proof}
+Count the pairs of a specified parity $r$ up to a real weight $x\ge0$.
+Use $T_l=2c^2-c$ as in Lemma~\ref{gauss}. For $0\le j\le\sqrt x$
+the admissible integers $c$ satisfy
+\[
+ c\equiv r-j\pmod2,\qquad
+ \left|c-\tfrac14\right|\le\sqrt{(x-j^2+1/8)/2}.
+\]
+Integers of the specified parity have spacing two. Thus their number
+is at least $\sqrt{(x-j^2)/2}-1$. Summing and bounding the integral
+of a decreasing function by its left rectangles, we find at least
+\[
+ \int_0^{\sqrt x}\sqrt{(x-y^2)/2}\,dy-\sqrt x-1
+ =\frac{\pi x}{4\sqrt2}-\sqrt x-1
+\]
+pairs. For $k\ge1024$ take $x=k-\sqrt k$. This lower bound exceeds
+$k/2+1$, since $\pi/(4\sqrt2)>0.555$ and
+$\sqrt k(0.055\sqrt k-1.555)>2$ for $\sqrt k\ge32$.
+Thus the assigned pair has $b\le k-\sqrt k$. Now $j\le\sqrt b$
+gives $b+j\le k$.
+
+For $k<1024$ the following is the entire integer check. The rectangle
+contains every pair of weight below $1024$, since $32^2=1024$ and
+$T_{45}=1035$. Checking $b\le k$ also ensures that truncating to this
+rectangle does not change the ranks used.
+\begin{verbatim}
+pairs = [(j*j + l*(l+1)//2, j, l)
+         for j in range(32) for l in range(45)]
+for r in (0, 1):
+    rows = sorted(t for t in pairs if t[0] % 2 == r)
+    for i in range(512):
+        k = 2*i + r
+        b, j, l = rows[i]
+        assert b <= k
+        assert b+j <= k or (k,j,l) in [(2,1,1),(4,1,2)]
+\end{verbatim}
+\end{proof}
+
+\section{\texorpdfstring{The injection from $C_n$ to $D_n$}{The injection from C to D}}
+An element of $C_n$ with $k$ odd parts corresponds to a pair
+$(k,\mu)$ of weight $k+2|\mu|=n$. Subtract one from each odd part,
+halve all parts and drop zeros. The inverse pads to at least $k$
+rows, doubles and adds one to the first $k$ rows.
+
+An element of $D_n$ with $j$ even parts corresponds instead to
+$(j,\lambda)$ with $\lambda$ an odd-part partition and
+\begin{equation}\label{length}
+ j^2+|\lambda|=n,\qquad \len(\lambda)\ge j.
+\end{equation}
+Subtract $(2j-1,2j-3,\ldots,1)$ from the largest $j$ parts.
+The distinct even parts leave positive odd parts in decreasing
+or equal order, still at least as large as every original odd part.
+Adding the staircase to the first $j$ parts inverts this step.
+
+\paragraph{Construction.}
+Take the pair $(j,l)$ assigned to $k$ in Section~4. Append
+$(k-b(j,l))/2$ ones to $\mu$ to get $\nu$ and put
+$\lambda=G(l,\nu)$. The choice of parity and Lemma~\ref{slots}
+make this number of ones a nonnegative integer. We have
+\[
+ j^2+|\lambda|=j^2+T_l+2|\mu|+k-b(j,l)=n.
+\]
+By Lemma~\ref{gauss}, $\lambda$ has at least $k-b(j,l)$ ones.
+This is at least $j$ by Lemma~\ref{slots}, except when $k=2,4$.
+In those cases $j=1$ and $|\lambda|\ge T_l>0$, so the length
+condition still holds. Restore the staircase to give an element of
+$D_n$.
+
+The number of even parts of the output gives $j$. Removing the
+staircase recovers $\lambda$ and inverting $G$ gives $l,\nu$.
+The rank of $(j,l)$ in its parity list recovers $k$. Delete the
+known number of appended ones and undo the encoding of $C_n$.
+This proves injectivity.
+
+For instance, $(3,3,3,3,3,3,2)\in C_{20}$ has $k=6$ and
+$\mu=(1,1,1,1,1,1,1)$. Its label is $(2,0)$, of weight four.
+Append a one. Then $G(0,\nu)$ consists of sixteen ones, and
+adding $(3,1)$ gives $(4,2,1^{14})\in D_{20}$.
+
+\paragraph{Strictness.}
+For odd $n\ge5$ choose $(j,l)=(1,0)$, which is assigned to $k=3$.
+For even $n\ge8$ choose $(j,l)=(2,0)$, assigned to $k=6$.
+In either case take $\nu$ to be the single part $(n-j^2)/2\ge2$.
+Then $G(0,\nu)$ is an odd-part partition of positive even size and
+so has at least two parts. It satisfies~\eqref{length}. Restoring
+the staircase gives an element of $D_n$ outside the image, since
+the indicated $k$ would require one appended one and $\nu$ has none.
+
+At $n=3$ and $n=6$, respectively, the pairs $(0,2)$ and $(0,3)$
+with $\nu=\varnothing$ are unused, since they require $k=5$ and
+$k=8$. For $0\le n\le4$ the two sequences of counts are
+$(1,1,2,2,4)$ and $(1,1,2,3,4)$. This completes the proof of
+Theorem~\ref{thm}.\hfill$\square$
+
+\section{A consequence for repeated parts}
+\begin{corollary}
+There are injections $A_n\setminus B_n\hookrightarrow B_n\setminus A_n$
+and $C_n\setminus B_n\hookrightarrow C_n\setminus A_n$.
+Both are strict except at $n=0,1,4$.
+\end{corollary}
+\begin{proof}
+Start with $x\in A_n\setminus B_n$ and apply the first injection
+repeatedly while the image lies in $A_n\cap B_n$. A cycle would
+contradict injectivity since the starting point is outside $B_n$.
+Finiteness therefore gives an endpoint in $B_n\setminus A_n$.
+Distinct starts have distinct endpoints by tracing each path
+backwards. For the second map also fix every point outside
+$A_n\cup B_n$ in $C_n$. Both differences of cardinalities are
+$|B_n|-|A_n|$.
+\end{proof}
+In the first map the input has distinct odds and some repeated even
+part. The output has distinct evens and some repeated odd part.
+These are the second comparison of Proposition~5 and, after extending
+by the identity, the first comparison of Proposition~4 in the
+preprint version of~\cite{BW}.
+
+\begin{thebibliography}{9}
+\bibitem{And} G.~E. Andrews,
+\href{https://doi.org/10.1007/s00026-019-00428-9}{\emph{Partitions with parts separated by parity}},
+Ann. Comb. \textbf{23} (2019), 241--248.
+\bibitem{AKMS} A.~M. Alanazi, G.~Kalita, P.~J. Mahanta and M.~P. Saikia,
+\emph{Inequalities and parity biases involving partitions with parts
+separated by parity}, \href{https://arxiv.org/abs/2611.38934v1}{arXiv:2611.38934v1} (2026).
+\bibitem{BW} C.~Ballantine and A.~Welch,
+\emph{Combinatorial proofs of inequalities involving the number of
+partitions with parts separated by parity},
+Ramanujan J. \textbf{67} (2025), Paper 59.
+\href{https://arxiv.org/pdf/2406.00139v1\#page=17}{Preprint, \S5, (8)--(9)}.
+\bibitem{BCN} K.~Bringmann, W.~Craig and C.~Nazaroglu,
+\href{https://doi.org/10.37236/12886}{\emph{On the asymptotic behavior
+for partitions separated by parity}},
+Electron. J. Combin. \textbf{32} (2025), Paper 1.2.
+\bibitem{FX} Y.~Fan and E.~X.~W. Xia,
+\emph{A combinatorial proof of an inequality on some partitions
+separated by parity}, Discrete Math. \textbf{349} (2026), 115281.
+\href{https://arxiv.org/pdf/2511.22808\#page=2}{Preprint, (1.2)--(1.3) and \S4}.
+\end{thebibliography}
+\end{document}
